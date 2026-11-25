@@ -1,0 +1,23 @@
+# ~/.bashrc managed by devbox
+
+case $- in
+    *i*) ;;
+    *) return ;;
+esac
+
+HISTCONTROL=ignoreboth
+HISTSIZE=10000
+HISTFILESIZE=20000
+shopt -s histappend checkwinsize
+
+export EDITOR=vim
+export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+
+[ -f /usr/share/bash-completion/bash_completion ] && . /usr/share/bash-completion/bash_completion
+
+[ -f "$HOME/.aliases" ] && . "$HOME/.aliases"
+
+command -v direnv >/dev/null && eval "$(direnv hook bash)"

@@ -1,0 +1,15 @@
+---
+- name: Install Python packages
+  ansible.builtin.apt:
+    name: "{{ python_packages }}"
+    state: present
+
+- name: Install Python tools via pipx
+  ansible.builtin.command:
+    cmd: "pipx install {{ item }}"
+    creates: "{{ devbox_home }}/.local/bin/{{ item }}"
+  become: true
+  become_user: "{{ devbox_user }}"
+  environment:
+    HOME: "{{ devbox_home }}"
+  loop: "{{ python_pipx_tools }}"

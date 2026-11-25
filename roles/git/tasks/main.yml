@@ -1,0 +1,15 @@
+---
+- name: Install git
+  ansible.builtin.apt:
+    name:
+      - git
+      - git-lfs
+    state: present
+
+- name: Deploy gitconfig
+  ansible.builtin.template:
+    src: "{{ playbook_dir }}/dotfiles/gitconfig"
+    dest: "{{ devbox_home }}/.gitconfig"
+    owner: "{{ devbox_user }}"
+    group: "{{ devbox_user }}"
+    mode: "0644"

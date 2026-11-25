@@ -1,0 +1,14 @@
+---
+- name: Install development packages
+  ansible.builtin.apt:
+    name: "{{ development_packages }}"
+    state: present
+
+# Ubuntu ships fd as fdfind; expose it as fd for the user.
+- name: Link fd to fdfind
+  ansible.builtin.file:
+    src: /usr/bin/fdfind
+    dest: "{{ devbox_home }}/.local/bin/fd"
+    state: link
+    owner: "{{ devbox_user }}"
+    group: "{{ devbox_user }}"

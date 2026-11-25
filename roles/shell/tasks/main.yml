@@ -1,0 +1,25 @@
+---
+- name: Ensure ~/.local/bin exists
+  ansible.builtin.file:
+    path: "{{ devbox_home }}/.local/bin"
+    state: directory
+    owner: "{{ devbox_user }}"
+    group: "{{ devbox_user }}"
+    mode: "0755"
+
+- name: Deploy bashrc
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/dotfiles/bashrc"
+    dest: "{{ devbox_home }}/.bashrc"
+    owner: "{{ devbox_user }}"
+    group: "{{ devbox_user }}"
+    mode: "0644"
+    backup: true
+
+- name: Deploy aliases
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/dotfiles/aliases"
+    dest: "{{ devbox_home }}/.aliases"
+    owner: "{{ devbox_user }}"
+    group: "{{ devbox_user }}"
+    mode: "0644"

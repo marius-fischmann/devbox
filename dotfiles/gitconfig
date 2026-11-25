@@ -1,0 +1,21 @@
+[user]
+    name = {{ git_user_name }}
+    email = {{ git_user_email }}
+
+[init]
+    defaultBranch = main
+
+[core]
+    editor = vim
+
+[pull]
+    rebase = true
+
+[push]
+    autoSetupRemote = true
+
+[alias]
+    st = status -sb
+    co = checkout
+    br = branch
+    lg = log --oneline --graph --decorate -20

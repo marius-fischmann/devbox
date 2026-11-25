@@ -1,0 +1,62 @@
+---
+# Target user for dotfiles and user-level tools.
+# Falls back to the login user when run via sudo.
+devbox_user: "{{ lookup('env', 'SUDO_USER') | default(lookup('env', 'USER'), true) }}"
+devbox_home: "{{ '/root' if devbox_user == 'root' else '/home/' ~ devbox_user }}"
+
+git_user_name: "Your Name"
+git_user_email: "you@example.com"
+
+base_packages:
+  - ca-certificates
+  - curl
+  - wget
+  - gnupg
+  - unzip
+  - zip
+  - tar
+  - jq
+  - tree
+  - htop
+  - bash-completion
+  - software-properties-common
+  - apt-transport-https
+
+development_packages:
+  - build-essential
+  - make
+  - cmake
+  - pkg-config
+  - gdb
+  - shellcheck
+  - ripgrep
+  - fd-find
+  - fzf
+  - tmux
+  - direnv
+  - sqlite3
+
+python_packages:
+  - python3
+  - python3-pip
+  - python3-venv
+  - python3-dev
+  - pipx
+
+# Installed for devbox_user via pipx.
+python_pipx_tools:
+  - ruff
+  - black
+  - pre-commit
+
+nvm_version: v0.40.1
+nodejs_version: "22"
+
+docker_packages:
+  - docker.io
+  - docker-compose-v2
+
+editor_packages:
+  - vim
+  - neovim
+  - nano

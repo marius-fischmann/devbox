@@ -1,0 +1,5 @@
+---
+- name: Install editors
+  ansible.builtin.apt:
+    name: "{{ editor_packages }}"
+    state: present
