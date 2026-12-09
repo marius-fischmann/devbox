@@ -16,5 +16,7 @@
     - shell
     - development
     - python
+    - nodejs
+    - copilot
     - docker
-    - editors     
+    - editors

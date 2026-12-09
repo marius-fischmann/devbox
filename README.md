@@ -30,6 +30,9 @@ devbox/
 │   ├── nodejs/
 │   │   └── tasks/main.yml
 │   │
+│   ├── copilot/
+│   │   └── tasks/main.yml
+│   │
 │   ├── docker/
 │   │   └── tasks/main.yml
 │   │
@@ -85,4 +88,19 @@ cd ~/devbox
 ansible-playbook playbook.yml --ask-become-pass
 ```
 
-Das Playbook installiert alle Pakete, Dotfiles, Python-/Node.js-Tools, Docker und Editoren. Nach dem Lauf Ubuntu einmal neu öffnen, damit die Gruppenzugehörigkeit für Docker und die Shell-Konfiguration greifen.
+Das Playbook installiert alle Pakete, Dotfiles, Python-/Node.js-Tools, die GitHub Copilot CLI, Docker und Editoren. Die Copilot-CLI-Version wird mit `copilot_cli_version` in `group_vars/all.yml` gepinnt.
+
+Nach der Installation kann die CLI-Version geprüft werden:
+
+```bash
+copilot --version
+```
+
+Für eine automatisierte Anmeldung muss `COPILOT_GITHUB_TOKEN` in der Umgebung gesetzt sein. Das Token sollte aus einem Vault oder dem verwendeten Secret-Store stammen und darf nicht im Repository oder Playbook gespeichert werden:
+
+```bash
+export COPILOT_GITHUB_TOKEN="<aus Vault oder Secret-Store>"
+copilot
+```
+
+Alternativ kann die CLI ohne VM-Provisioning einmalig mit `npx @github/copilot` ausgeführt werden. Nach dem Playbook-Lauf Ubuntu einmal neu öffnen, damit die Gruppenzugehörigkeit für Docker und die Shell-Konfiguration greifen.

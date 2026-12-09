@@ -1,0 +1,45 @@
+---
+- name: Check whether NVM is installed
+  ansible.builtin.stat:
+    path: "{{ devbox_home }}/.nvm/nvm.sh"
+  register: nvm_installation
+
+- name: Download NVM installer
+  ansible.builtin.get_url:
+    url: "https://raw.githubusercontent.com/nvm-sh/nvm/{{ nvm_version }}/install.sh"
+    dest: /tmp/nvm-install.sh
+    mode: "0700"
+  when: not nvm_installation.stat.exists
+
+- name: Install NVM
+  ansible.builtin.command:
+    cmd: /tmp/nvm-install.sh
+  become: true
+  become_user: "{{ devbox_user }}"
+  environment:
+    HOME: "{{ devbox_home }}"
+    NVM_DIR: "{{ devbox_home }}/.nvm"
+    PROFILE: /dev/null
+  when: not nvm_installation.stat.exists
+
+- name: Remove NVM installer
+  ansible.builtin.file:
+    path: /tmp/nvm-install.sh
+    state: absent
+  when: not nvm_installation.stat.exists
+
+- name: Install the configured Node.js version
+  ansible.builtin.shell:
+    cmd: |
+      set -o pipefail
+      . "$NVM_DIR/nvm.sh"
+      nvm install "{{ nodejs_version }}"
+      nvm alias default "{{ nodejs_version }}"
+    executable: /bin/bash
+  become: true
+  become_user: "{{ devbox_user }}"
+  environment:
+    HOME: "{{ devbox_home }}"
+    NVM_DIR: "{{ devbox_home }}/.nvm"
+  register: nodejs_installation
+  changed_when: "'is already installed' not in nodejs_installation.stdout"
