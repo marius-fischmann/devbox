@@ -3,6 +3,7 @@
   ansible.builtin.shell:
     cmd: |
       . "$NVM_DIR/nvm.sh"
+      nvm use "{{ nodejs_version }}"
       npm list --global --depth=0 "@github/copilot@{{ copilot_cli_version }}"
     executable: /bin/bash
   become: true
@@ -18,6 +19,7 @@
   ansible.builtin.shell:
     cmd: |
       . "$NVM_DIR/nvm.sh"
+      nvm use "{{ nodejs_version }}"
       npm install --global "@github/copilot@{{ copilot_cli_version }}"
     executable: /bin/bash
   become: true
@@ -27,22 +29,23 @@
     NVM_DIR: "{{ devbox_home }}/.nvm"
   when: copilot_installation.rc != 0
 
-- name: Resolve the active Node.js binary
+- name: Resolve the Copilot CLI binary
   ansible.builtin.shell:
     cmd: |
       . "$NVM_DIR/nvm.sh"
-      nvm which "{{ nodejs_version }}"
+      nvm use "{{ nodejs_version }}"
+      command -v copilot
     executable: /bin/bash
   become: true
   become_user: "{{ devbox_user }}"
   environment:
     HOME: "{{ devbox_home }}"
     NVM_DIR: "{{ devbox_home }}/.nvm"
-  register: nodejs_binary
+  register: copilot_binary
   changed_when: false
 
 - name: Expose Copilot CLI on the system PATH
   ansible.builtin.file:
-    src: "{{ nodejs_binary.stdout | dirname }}/copilot"
+    src: "{{ copilot_binary.stdout_lines | last }}"
     dest: /usr/local/bin/copilot
     state: link
